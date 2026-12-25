@@ -1,0 +1,27 @@
+[package]
+name = "lsm-storage-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Crash-safe on-disk LSM-Tree key-value storage engine with CRC32 WAL, Bloom filters, leveled compaction, and MVCC snapshots"
+license = "MIT"
+keywords = ["lsm-tree", "storage-engine", "database", "wal", "mvcc"]
+categories = ["database-implementations", "data-structures"]
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+perf = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
